@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SmartMaktab PRO — Raqamli Maktab Ekotizimi</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.86);
+      --surface-solid: #0f172a;
+      --surface-2: rgba(30, 41, 59, 0.85);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --primary: #3b82f6;
+      --primary-contrast: #ffffff;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.35);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+      --radius: 20px;
+      --font-scale: 1;
+      --canvas-line: rgba(56, 189, 248, 0.22);
+      --canvas-node: rgba(96, 165, 250, 0.75);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+      --primary: #2563eb;
+      --primary-contrast: #ffffff;
+      --accent: #0284c7;
+      --accent-glow: rgba(37, 99, 235, 0.18);
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.13);
+      --danger: #be123c;
+      --danger-bg: rgba(190, 18, 60, 0.12);
+      --warning: #b45309;
+      --warning-bg: rgba(180, 83, 9, 0.13);
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+      --canvas-line: rgba(37, 99, 235, 0.16);
+      --canvas-node: rgba(37, 99, 235, 0.5);
+    }
+
+    [data-theme="indigo"] {
+      --bg: #0f0c29;
+      --surface: rgba(28, 24, 68, 0.88);
+      --surface-solid: #1c1844;
+      --surface-2: rgba(49, 46, 129, 0.7);
+      --text: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --border: rgba(167, 139, 250, 0.28);
+      --primary: #7c3aed;
+      --primary-contrast: #ffffff;
+      --accent: #a78bfa;
+      --accent-glow: rgba(124, 58, 237, 0.4);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.16);
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.16);
+      --shadow: 0 20px 40px -15px rgba(15, 12, 41, 0.75);
+      --canvas-line: rgba(167, 139, 250, 0.24);
+      --canvas-node: rgba(196, 181, 253, 0.7);
+    }
+
+    [data-theme="emerald"] {
+      --bg: #022c22;
+      --surface: rgba(6, 78, 59, 0.85);
+      --surface-solid: #064e3b;
+      --surface-2: rgba(4, 120, 87, 0.65);
+      --text: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --border: rgba(110, 231, 183, 0.28);
+      --primary: #10b981;
+      --primary-contrast: #022c22;
+      --accent: #34d399;
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --success: #6ee7b7;
+      --success-bg: rgba(110, 231, 183, 0.16);
+      --danger: #fda4af;
+      --danger-bg: rgba(253, 164, 175, 0.16);
+      --warning: #fcd34d;
+      --warning-bg: rgba(252, 211, 77, 0.16);
+      --shadow: 0 20px 40px -15px rgba(2, 44, 34, 0.8);
+      --canvas-line: rgba(52, 211, 153, 0.24);
+      --canvas-node: rgba(110, 231, 183, 0.7);
+    }
+
+    [data-font="sm"] { --font-scale: 0.92; }
+    [data-font="md"] { --font-scale: 1; }
+    [data-font="lg"] { --font-scale: 1.1; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: calc(15.5px * var(--font-scale));
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Netlify-style Geometric Canvas Background */
+    #geoCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    .muted { color: var(--text-muted); }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .brand-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); display: block; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    .badge-ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning); }
+    .badge-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-danger { background: var(--danger); color: #ffffff; border: none; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .textarea { min-height: 95px; resize: vertical; }
+
+    /* Glass Cards & 3D Tilt Windows */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .kpi-val { font-size: 1.55rem; font-weight: 900; color: var(--accent); line-height: 1.2; }
+    .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+    .windows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .tilt-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 170px;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 18px 36px -12px var(--accent-glow);
+    }
+
+    .win-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .win-title { font-size: 1.18rem; font-weight: 800; margin-top: 10px; }
+    .win-desc { font-size: 0.87rem; color: var(--text-muted); margin-top: 4px; }
+    .win-cta { font-size: 0.85rem; font-weight: 800; color: var(--accent); }
+
+    /* Bottom Dock Navigation (Mobile App Feel) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+
+    .dock-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .dock-btn.active, .dock-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 460px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: var(--surface-2); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    /* Quiz / Exam Options */
+    .opt-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    @media (min-width: 640px) { .opt-grid { grid-template-columns: 1fr 1fr; } }
+
+    .opt-btn {
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .list-item {
+      padding: 13px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .theme-btn {
+      padding: 11px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .theme-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+    .swatch { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.4); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 74px;
+      right: 16px;
+      z-index: 60;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--accent);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transform: translateX(130%);
+      transition: transform 0.25s ease;
+    }
+    #toast.show { transform: translateX(0); }
+
+    .field { margin-bottom: 12px; }
+    .label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Netlify-style Interactive Geometric Canvas -->
+  <canvas id="geoCanvas"></canvas>
+
+  <div id="toast">Xabarnoma</div>
+
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" onclick="navTo('home')">
+          <div class="brand-logo">SM</div>
+          <div>
+            <span class="brand-title">SmartMaktab PRO</span>
+            <span class="brand-sub">Raqamli Maktab Ekotizimi</span>
+          </div>
+        </div>
+
+        <div class="top-actions" id="topActions">
+          <button class="btn btn-sm" onclick="navTo('notifications')">
+            Bildirishnoma <span class="badge" id="notifCount">0</span>
+          </button>
+          <div class="role-pill" id="userPill">
+            <span id="hdrName">Mehmon</span>
+            <span class="badge" id="hdrRole">O‘quvchi</span>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('settings')">Sozlamalar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 0. ONBOARDING / AKKAUNT -->
+      <section id="view-onboarding" class="card hidden" style="max-width:500px; margin:34px auto;">
+        <h1 style="font-size:1.6rem; font-weight:900; margin-bottom:6px;">SmartMaktab PRO ga kirish</h1>
+        <p class="muted" style="margin-bottom:18px;">
+          Ism, familiya, sinf va rolingizni tanlang. Barcha ma’lumotlar qurilmangizda xavfsiz saqlanadi.
+        </p>
+
+        <form onsubmit="completeLogin(event)">
+          <div class="field">
+            <label class="label">Ism</label>
+            <input id="inFirst" class="input" type="text" placeholder="Masalan: Jasur" required />
+          </div>
+          <div class="field">
+            <label class="label">Familiya</label>
+            <input id="inLast" class="input" type="text" placeholder="Masalan: Karimov" required />
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="field">
+              <label class="label">Sinf (1–11)</label>
+              <select id="inGrade" class="select"></select>
+            </div>
+            <div class="field">
+              <label class="label">Rol (Ruxsat turi)</label>
+              <select id="inRole" class="select">
+                <option value="O‘quvchi">O‘quvchi</option>
+                <option value="O‘qituvchi">O‘qituvchi</option>
+                <option value="Administrator">Administrator</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:13px; margin-top:6px;">
+            Tizimga kirish →
+          </button>
+        </form>
+      </section>
+
+      <!-- 1. BOSH SAHIFA (DASHBOARD) -->
+      <section id="view-home" class="hidden">
+        <div class="card" style="margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+          <div>
+            <h1 id="homeGreeting" style="font-size:1.5rem; font-weight:900;">Salom!</h1>
+            <p class="muted" id="homeSub">Maktabning barcha raqamli bo‘limlari bitta joyda.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="navTo('schedule')">Dars jadvali</button>
+            <button class="btn btn-sm" onclick="navTo('exam')">Smart Exam</button>
+            <button class="btn btn-sm" onclick="navTo('admin')">Admin Panel</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiAttendance">100%</div>
+            <div class="kpi-label">Davomat ko‘rsatkichi</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiXP">0</div>
+            <div class="kpi-label">Quiz / Exam ballari</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiSuggestions">0</div>
+            <div class="kpi-label">Anonim takliflar</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiLogs">0</div>
+            <div class="kpi-label">Harakatlar tarixi</div>
+          </div>
+        </div>
+
+        <div class="windows-grid">
+          <button class="tilt-card" onclick="navTo('schedule')">
+            <div>
+              <div class="win-icon">01</div>
+              <div class="win-title">Dars Jadvali</div>
+              <p class="win-desc">1–4 sinf: Dush–Juma (6 soat, Shanba dam). 5–11 sinf: Dush–Shanba (5–6 soat).</p>
+            </div>
+            <span class="win-cta">Jadvalni ochish →</span>
+          </button>
+
+          <button class="tilt-card" onclick="navTo('attendance')">
+            <div>
+              <div class="win-icon">02</div>
+              <div class="win-title">Smart Attendance</div>
+              <p class="win-desc">Davomat, kechikishlar va darslarga qatnashish tarixini real vaqtda yuritish.</p>
+            </div>
+            <span class="win-cta">Davomatni ochish →</span>
+          </button>
+
+          <button class="tilt-card" onclick="navTo('exam')">
+            <div>
+              <div class="win-icon">03</div>
+              <div class="win-title">Smart Exam</div>
+              <p class="win-desc">Imtihon testlari, avtomatik tekshirish, baho va o‘quvchi statistikasi.</p>
+            </div>
+            <span class="win-cta">Imtihonni boshlash →</span>
+          </button>
+
+          <button class="tilt-card" onclick="navTo('battle')">
+            <div>
+              <div class="win-icon">04</div>
+              <div class="win-title">Asosiy Fanlar Quiz Battle</div>
+              <p class="win-desc">Matematika, Ingliz tili, Informatika, Fizika va Tarix bo‘yicha jonli bellashuv.</p>
+            </div>
+            <span class="win-cta">Jangga kirish →</span>
+          </button>
+
+          <button class="tilt-card" onclick="navTo('suggestions')">
+            <div>
+              <div class="win-icon">05</div>
+              <div class="win-title">Anonim Takliflar</div>
+              <p class="win-desc">Ismsiz taklif yuborish, yo‘nalish bo‘yicha saralash va ovoz berish.</p>
+            </div>
+            <span class="win-cta">Taklif qoldirish →</span>
+          </button>
+
+          <button class="tilt-card" onclick="navTo('admin')">
+            <div>
+              <div class="win-icon">06</div>
+              <div class="win-title">Admin Panel & Statistika</div>
+              <p class="win-desc">E’lonlar joylash, rollarni boshqarish, audit log va hisobotlar.</p>
+            </div>
+            <span class="win-cta">Boshqaruv paneli →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. DARS JADVALI -->
+      <section id="view-schedule" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">Dars Jadvali (1–11 sinflar)</h2>
+            <p class="muted" id="schedInfo">Sinf bo‘yicha rasmiy jadval</p>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('home')">← Bosh menyu</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+            <label style="font-weight:700;">Sinf:</label>
+            <select id="schedGrade" class="select" style="max-width:160px;" onchange="renderSchedule(Number(this.value))"></select>
+            <span class="badge" id="schedRule"></span>
+          </div>
+
+          <div class="tabs" id="schedDays"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:110px;">Soat</th>
+                  <th>Fan nomi</th>
+                  <th style="width:140px;">Vaqt</th>
+                </tr>
+              </thead>
+              <tbody id="schedBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SMART ATTENDANCE -->
+      <section id="view-attendance" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">Smart Attendance</h2>
+            <p class="muted">Davomat, kechikishlar va qatnashish tarixini belgilash va kuzatish.</p>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('home')">← Bosh menyu</button>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <div style="font-weight:800;">Sinf: <span id="attGradeLabel"></span> • Sana: <span id="attDateLabel"></span></div>
+            <button class="btn btn-primary btn-sm" onclick="markAllPresent()">Hammasini "Keldi" qilish</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>O‘quvchi</th>
+                  <th>Holat</th>
+                  <th>Amal</th>
+                </tr>
+              </thead>
+              <tbody id="attBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-weight:800; margin-bottom:8px;">Statistika va Tarix</h3>
+          <p class="muted" id="attStatsText"></p>
+        </div>
+      </section>
+
+      <!-- 4. SMART EXAM -->
+      <section id="view-exam" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">Smart Exam</h2>
+            <p class="muted">Avtomatik tekshirish, baho (2–5) va natija statistikasi.</p>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('home')">← Bosh menyu</button>
+        </div>
+
+        <div class="card" id="examArena"></div>
+      </section>
+
+      <!-- 5. ASOSIY FANLAR QUIZ BATTLE -->
+      <section id="view-battle" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">Asosiy Fanlar Quiz Battle</h2>
+            <p class="muted">Fanni tanlang va vaqtli bellashuvda g‘alaba qozoning!</p>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('home')">← Bosh menyu</button>
+        </div>
+
+        <div class="card" id="battleArena"></div>
+      </section>
+
+      <!-- 6. ANONIM TAKLIFLAR -->
+      <section id="view-suggestions" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">Anonim Takliflar</h2>
+            <p class="muted">Ismingiz ko‘rsatilmaydi. Fikr yuboring va boshqa takliflarga ovoz bering.</p>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('home')">← Bosh menyu</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:10px;">Yangi taklif</h3>
+            <form onsubmit="addSuggestion(event)">
+              <div class="field">
+                <label class="label">Yo‘nalish</label>
+                <select id="suggCat" class="select">
+                  <option>O‘quv jarayoni</option>
+                  <option>Maktab sharoiti</option>
+                  <option>IT va Kutubxona</option>
+                  <option>Sport va Tadbirlar</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label">Matn</label>
+                <textarea id="suggTxt" class="textarea" placeholder="Taklifingizni yozing..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Anonim yuborish</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:8px;">Takliflar ro‘yxati</h3>
+            <div id="suggList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ADMIN PANEL & YANGILIKLAR -->
+      <section id="view-admin" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">Administrator Paneli</h2>
+            <p class="muted">Maktab yangiliklari, rollar, avtomatik hisobot va harakatlar tarixi (Audit Log).</p>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('home')">← Bosh menyu</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:10px;">Yangi e’lon / yangilik qo‘shish</h3>
+            <form onsubmit="addAnnouncement(event)">
+              <div class="field">
+                <label class="label">Sarlavha</label>
+                <input id="annTitle" class="input" type="text" placeholder="Masalan: Matematika olimpiadasi" required />
+              </div>
+              <div class="field">
+                <label class="label">Matn</label>
+                <textarea id="annBody" class="textarea" placeholder="Qisqa ma’lumot..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">E’lonni joylash</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:10px;">So‘nggi e’lonlar</h3>
+            <div id="annList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-weight:800; margin-bottom:10px;">Harakatlar tarixi (Audit Log)</h3>
+          <div id="auditLogList" style="max-height:260px; overflow-y:auto;"></div>
+        </div>
+      </section>
+
+      <!-- 8. BILDIRISHNOMALAR -->
+      <section id="view-notifications" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">Bildirishnomalar</h2>
+            <p class="muted">Real vaqt rejimidagi barcha tizim xabarnomalari.</p>
+          </div>
+          <button class="btn btn-sm" onclick="clearNotifications()">Tozalash</button>
+        </div>
+        <div class="card" id="notifList"></div>
+      </section>
+
+      <!-- 9. PRO SETTINGS -->
+      <section id="view-settings" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:900;">PRO Sozlamalar</h2>
+            <p class="muted">Profil, rol, kontrastli mavzular, animatsiya va ma’lumotlarni zaxiralash.</p>
+          </div>
+          <button class="btn btn-sm" onclick="navTo('home')">← Bosh menyu</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:12px;">Profil va Rol</h3>
+            <form onsubmit="saveProfileSettings(event)">
+              <div class="field">
+                <label class="label">Ism</label>
+                <input id="setFirst" class="input" type="text" required />
+              </div>
+              <div class="field">
+                <label class="label">Familiya</label>
+                <input id="setLast" class="input" type="text" required />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label class="label">Sinf</label>
+                  <select id="setGrade" class="select"></select>
+                </div>
+                <div class="field">
+                  <label class="label">Rol</label>
+                  <select id="setRole" class="select">
+                    <option value="O‘quvchi">O‘quvchi</option>
+                    <option value="O‘qituvchi">O‘qituvchi</option>
+                    <option value="Administrator">Administrator</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Saqlash</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:6px;">Dizayn mavzulari (100% kontrast)</h3>
+            <p class="muted" style="font-size:0.84rem;">Hech bir mavzuda yozuvlar ko‘rinmay qolmaydi.</p>
+
+            <div class="theme-grid">
+              <button type="button" class="theme-btn" data-t="dark" onclick="setTheme('dark')">
+                <span class="swatch" style="background:#070b14;"></span> Kiber Qora
+              </button>
+              <button type="button" class="theme-btn" data-t="light" onclick="setTheme('light')">
+                <span class="swatch" style="background:#f1f5f9;"></span> Yorug‘ PRO
+              </button>
+              <button type="button" class="theme-btn" data-t="indigo" onclick="setTheme('indigo')">
+                <span class="swatch" style="background:#7c3aed;"></span> Indigo Neon
+              </button>
+              <button type="button" class="theme-btn" data-t="emerald" onclick="setTheme('emerald')">
+                <span class="swatch" style="background:#10b981;"></span> Zumrad PRO
+              </button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+              <span style="font-weight:700;">Geometrik animatsiya</span>
+              <button type="button" class="btn btn-sm" id="animBtn" onclick="toggleAnim()">Yoqilgan</button>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="exportBackup()">Zaxira (JSON yuklash)</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                Tiklash (JSON)
+                <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-danger" style="width:100%; margin-top:16px;" onclick="resetAll()">
+              Barcha ma’lumotlarni tozalash
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom App Dock -->
+    <nav class="bottom-dock" id="bottomDock">
+      <button class="dock-btn active" data-nav="home" onclick="navTo('home')">Asosiy</button>
+      <button class="dock-btn" data-nav="schedule" onclick="navTo('schedule')">Jadval</button>
+      <button class="dock-btn" data-nav="attendance" onclick="navTo('attendance')">Davomat</button>
+      <button class="dock-btn" data-nav="exam" onclick="navTo('exam')">Exam</button>
+      <button class="dock-btn" data-nav="battle" onclick="navTo('battle')">Battle</button>
+      <button class="dock-btn" data-nav="admin" onclick="navTo('admin')">Admin</button>
+    </nav>
+  </div>
+
+  <script>
+    const KEY = "smartmaktab_pro_v2";
+    const defaultData = {
+      profile: null,
+      theme: "dark",
+      font: "md",
+      anim: true,
+      xp: 0,
+      attendance: [
+        { name: "Aliyev Jasur", status: "Keldi" },
+        { name: "Karimova Madina", status: "Keldi" },
+        { name: "Rustamov Sardor", status: "Kechikdi" },
+        { name: "Toshmatova Ziyoda", status: "Keldi" },
+        { name: "Nazarov Bekzod", status: "Sababli" }
+      ],
+      suggestions: [
+        { id: 1, cat: "IT va Kutubxona", text: "Maktab kutubxonasiga QR-kodli kitob qidirish tizimini qo‘shish.", votes: 14, time: "Bugun" }
+      ],
+      announcements: [
+        { id: 1, title: "SmartMaktab PRO ishga tushdi!", body: "Barcha dars jadvallari, Smart Attendance, Exam va Quiz Battle endi yagona tizimda.", time: "Bugun" }
+      ],
+      notifications: [
+        { id: 1, text: "Tizimga xush kelibsiz! Barcha bo‘limlar faol.", time: "Hozir" }
+      ],
+      logs: [
+        { id: 1, action: "Tizim ishga tushirildi", time: "Hozir" }
+      ]
+    };
+
+    let db = loadDB();
+    let schedDay = "Dushanba";
+    let battleState = null;
+    let battleTimer = null;
+    let examState = null;
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return structuredClone(defaultData);
+        return { ...structuredClone(defaultData), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveDB() {
+      localStorage.setItem(KEY, JSON.stringify(db));
+      updateKPIs();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function addLog(action) {
+      const t = new Date().toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" });
+      const who = db.profile ? `${db.profile.firstName} (${db.profile.role})` : "Tizim";
+      db.logs.unshift({ id: Date.now(), action: `${who}: ${action}`, time: t });
+      if (db.logs.length > 40) db.logs.pop();
+    }
+
+    function addNotif(text) {
+      const t = new Date().toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" });
+      db.notifications.unshift({ id: Date.now(), text, time: t });
+      if (db.notifications.length > 25) db.notifications.pop();
+    }
+
+    function fillGrades() {
+      ["inGrade", "schedGrade", "setGrade"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = "";
+        for (let i = 1; i <= 11; i++) {
+          const o = document.createElement("option");
+          o.value = i;
+          o.textContent = `${i}-sinf`;
+          sel.appendChild(o);
+        }
+      });
+    }
+
+    function syncThemeAndHeader() {
+      document.documentElement.setAttribute("data-theme", db.theme);
+      document.documentElement.setAttribute("data-font", db.font);
+      document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.t === db.theme));
+      const ab = document.getElementById("animBtn");
+      if (ab) ab.textContent = db.anim ? "Yoqilgan" : "O‘chirilgan";
+
+      document.getElementById("notifCount").textContent = db.notifications.length;
+
+      if (db.profile) {
+        document.getElementById("topActions").classList.remove("hidden");
+        document.getElementById("bottomDock").classList.remove("hidden");
+        document.getElementById("hdrName").textContent = `${db.profile.firstName} ${db.profile.lastName}`;
+        document.getElementById("hdrRole").textContent = db.profile.role;
+        document.getElementById("homeGreeting").textContent = `Salom, ${db.profile.firstName}!`;
+        document.getElementById("homeSub").textContent = `${db.profile.grade}-sinf • ${db.profile.role} rejimi faol.`;
+        document.getElementById("setFirst").value = db.profile.firstName;
+        document.getElementById("setLast").value = db.profile.lastName;
+        document.getElementById("setGrade").value = db.profile.grade;
+        document.getElementById("setRole").value = db.profile.role;
+      } else {
+        document.getElementById("topActions").classList.add("hidden");
+        document.getElementById("bottomDock").classList.add("hidden");
+      }
+      updateKPIs();
+    }
+
+    function updateKPIs() {
+      const total = db.attendance.length || 1;
+      const present = db.attendance.filter(a => a.status === "Keldi" || a.status === "Kechikdi").length;
+      document.getElementById("kpiAttendance").textContent = Math.round((present / total) * 100) + "%";
+      document.getElementById("kpiXP").textContent = db.xp;
+      document.getElementById("kpiSuggestions").textContent = db.suggestions.length;
+      document.getElementById("kpiLogs").textContent = db.logs.length;
+      document.getElementById("notifCount").textContent = db.notifications.length;
+    }
+
+    function completeLogin(e) {
+      e.preventDefault();
+      db.profile = {
+        firstName: document.getElementById("inFirst").value.trim(),
+        lastName: document.getElementById("inLast").value.trim(),
+        grade: Number(document.getElementById("inGrade").value),
+        role: document.getElementById("inRole").value
+      };
+      addLog("Tizimga kirdi");
+      addNotif(`${db.profile.firstName}, SmartMaktab PRO ga xush kelibsiz!`);
+      saveDB();
+      syncThemeAndHeader();
+      navTo("home");
+      toast("Profil saqlandi!");
+    }
+
+    function navTo(view) {
+      clearInterval(battleTimer);
+      if (!db.profile && view !== "onboarding") view = "onboarding";
+      ["onboarding", "home", "schedule", "attendance", "exam", "battle", "suggestions", "admin", "notifications", "settings"]
+        .forEach(v => document.getElementById("view-" + v).classList.add("hidden"));
+      document.getElementById("view-" + view).classList.remove("hidden");
+
+      document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (view === "schedule") {
+        document.getElementById("schedGrade").value = db.profile.grade;
+        renderSchedule(db.profile.grade);
+      } else if (view === "attendance") renderAttendance();
+      else if (view === "exam") renderExamStart();
+      else if (view === "battle") renderBattleSelector();
+      else if (view === "suggestions") renderSuggestions();
+      else if (view === "admin") renderAdmin();
+      else if (view === "notifications") renderNotifications();
+    }
+
+    // --- DARS JADVALI ---
+    function renderSchedule(grade) {
+      const isPrimary = grade <= 4;
+      const days = ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
+      document.getElementById("schedRule").textContent = isPrimary ? "1–4 sinf: Shanba dam" : "5–11 sinf: 6 kunlik";
+      document.getElementById("schedInfo").textContent = isPrimary
+        ? `${grade}-sinf: Dushanba–Juma har kuni 6 soat dars, Shanba dam.`
+        : `${grade}-sinf: Dushanba–Shanba har kuni 5–6 soat dars.`;
+
+      const tabs = document.getElementById("schedDays");
+      tabs.innerHTML = "";
+      days.forEach(d => {
+        const b = document.createElement("button");
+        b.className = "tab-btn" + (d === schedDay ? " active" : "");
+        b.textContent = d;
+        b.onclick = () => { schedDay = d; renderSchedule(grade); };
+        tabs.appendChild(b);
+      });
+
+      const body = document.getElementById("schedBody");
+      if (isPrimary && schedDay === "Shanba") {
+        body.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:22px; font-weight:800;">Shanba — 1–4 sinflar uchun dam olish kuni.</td></tr>`;
+        return;
+      }
+
+      const pool = isPrimary
+        ? ["Ona tili", "Matematika", "Tabiiy fan", "Tasviriy san'at", "Texnologiya", "Jismoniy tarbiya"]
+        : ["Algebra", "Ingliz tili", "Informatika", "Fizika", "Tarix", "Biologiya", "Kimyo"];
+      const dIdx = days.indexOf(schedDay);
+      const count = isPrimary ? 6 : ((grade + dIdx) % 2 === 0 ? 6 : 5);
+      let rows = "";
+      for (let i = 0; i < count; i++) {
+        const subj = pool[(dIdx * 2 + i + grade) % pool.length];
+        const h = 8 + i;
+        rows += `<tr><td><strong>${i + 1}-soat</strong></td><td><strong>${subj}</strong></td><td>${String(h).padStart(2, "0")}:00 – ${String(h).padStart(2, "0")}:45</td></tr>`;
+      }
+      body.innerHTML = rows;
+    }
+
+    // --- SMART ATTENDANCE ---
+    function renderAttendance() {
+      document.getElementById("attGradeLabel").textContent = `${db.profile.grade}-sinf`;
+      document.getElementById("attDateLabel").textContent = new Date().toLocaleDateString("uz-UZ");
+      const tbody = document.getElementById("attBody");
+      tbody.innerHTML = db.attendance.map((st, idx) => {
+        const cls = st.status === "Keldi" ? "badge-ok" : (st.status === "Kechikdi" ? "badge-warn" : "badge-err");
+        return `
+          <tr>
+            <td><strong>${esc(st.name)}</strong></td>
+            <td><span class="badge ${cls}">${st.status}</span></td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-sm" onclick="setAtt(${idx},'Keldi')">Keldi</button>
+                <button class="btn btn-sm" onclick="setAtt(${idx},'Kechikdi')">Kechikdi</button>
+                <button class="btn btn-sm" onclick="setAtt(${idx},'Sababsiz')">Yo‘q</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      const keldi = db.attendance.filter(a => a.status === "Keldi").length;
+      const kech = db.attendance.filter(a => a.status === "Kechikdi").length;
+      const yoq = db.attendance.length - keldi - kech;
+      document.getElementById("attStatsText").textContent = `Jami: ${db.attendance.length} nafar • Keldi: ${keldi} • Kechikdi: ${kech} • Yo‘q/Sababli: ${yoq}`;
+    }
+
+    function setAtt(idx, status) {
+      db.attendance[idx].status = status;
+      addLog(`Davomat yangilandi: ${db.attendance[idx].name} -> ${status}`);
+      saveDB();
+      renderAttendance();
+      toast(`${db.attendance[idx].name}: ${status}`);
+    }
+
+    function markAllPresent() {
+      db.attendance.forEach(a => a.status = "Keldi");
+      addLog("Barcha o‘quvchilar 'Keldi' deb belgilandi");
+      saveDB();
+      renderAttendance();
+      toast("Barchasi 'Keldi' deb belgilandi!");
+    }
+
+    // --- SMART EXAM ---
+    const examBank = [
+      { q: "Kvadratning perimetri 20 sm. Uning yuzini toping.", opts: ["20 sm²", "25 sm²", "16 sm²", "36 sm²"], ans: 1 },
+      { q: "HTML sahifadagi eng katta sarlavha tegi?", opts: ["<h1>", "<h6>", "<head>", "<title>"], ans: 0 },
+      { q: "Nyuton — qaysi fizik kattalikning birligi?", opts: ["Vaqt", "Kuch", "Tezlik", "Massa"], ans: 1 },
+      { q: "Choose correct: He ___ football every Sunday.", opts: ["play", "plays", "playing", "played"], ans: 1 },
+      { q: "1 bayt nechta bitga teng?", opts: ["4", "8", "16", "1024"], ans: 1 }
+    ];
+
+    function renderExamStart() {
+      examState = { i: 0, correct: 0 };
+      renderExamQ();
+    }
+
+    function renderExamQ() {
+      const box = document.getElementById("examArena");
+      const q = examBank[examState.i];
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:12px;">
+          <span>Savol ${examState.i + 1} / ${examBank.length}</span>
+          <span>To‘g‘ri: ${examState.correct}</span>
+        </div>
+        <h3 style="font-size:1.2rem; font-weight:800;">${esc(q.q)}</h3>
+        <div class="opt-grid">
+          ${q.opts.map((o, idx) => `<button class="opt-btn" onclick="answerExam(${idx})">${esc(o)}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function answerExam(idx) {
+      const q = examBank[examState.i];
+      if (idx === q.ans) examState.correct++;
+      examState.i++;
+      if (examState.i < examBank.length) {
+        renderExamQ();
+      } else {
+        const pct = Math.round((examState.correct / examBank.length) * 100);
+        const grade = pct >= 86 ? 5 : (pct >= 71 ? 4 : (pct >= 55 ? 3 : 2));
+        db.xp += examState.correct * 10;
+        addLog(`Smart Exam yakunlandi: ${pct}% (Baho: ${grade})`);
+        addNotif(`Imtihon natijasi: ${pct}%, baho — ${grade}!`);
+        saveDB();
+        document.getElementById("examArena").innerHTML = `
+          <h3 style="font-size:1.4rem; font-weight:900; margin-bottom:8px;">Imtihon yakunlandi!</h3>
+          <p class="muted" style="margin-bottom:16px;">Natija: <strong>${examState.correct}/${examBank.length} (${pct}%)</strong> • Baho: <strong>${grade}</strong> • +${examState.correct * 10} XP</p>
+          <button class="btn btn-primary" onclick="renderExamStart()">Qayta topshirish</button>
+        `;
+      }
+    }
+
+    // --- ASOSIY FANLAR QUIZ BATTLE ---
+    const battleBanks = {
+      "Matematika": [
+        { q: "12 × 8 = ?", opts: ["86", "96", "104", "88"], ans: 1 },
+        { q: "100 ning 25% i?", opts: ["20", "25", "50", "75"], ans: 1 },
+        { q: "x + 14 = 30, x = ?", opts: ["16", "44", "14", "18"], ans: 0 }
+      ],
+      "Ingliz tili": [
+        { q: "Opposite of 'Fast'?", opts: ["Quick", "Slow", "Big", "Tall"], ans: 1 },
+        { q: "Plural of 'Child'?", opts: ["Childs", "Children", "Childrens", "Childes"], ans: 1 },
+        { q: "'Kitob' in English?", opts: ["Pen", "Book", "Desk", "Bag"], ans: 1 }
+      ],
+      "Informatika": [
+        { q: "Qaysi biri dasturlash tili?", opts: ["Python", "HTML", "MP3", "JPG"], ans: 0 },
+        { q: "CPU nima?", opts: ["Ekran", "Protsessor", "Xotira", "Klaviatura"], ans: 1 },
+        { q: "1 KB = ? bayt", opts: ["100", "512", "1024", "2048"], ans: 2 }
+      ],
+      "Fizika": [
+        { q: "Suv qaynash harorati?", opts: ["0°C", "50°C", "100°C", "120°C"], ans: 2 },
+        { q: "Tezlik formulasi?", opts: ["v = S/t", "v = m·a", "v = F·S", "v = t/S"], ans: 0 },
+        { q: "Yorug‘lik tezligi ~?", opts: ["300 000 km/s", "340 m/s", "150 000 km/s", "1000 km/s"], ans: 0 }
+      ],
+      "Tarix": [
+        { q: "Konstitutsiya qabul qilingan sana?", opts: ["8-dekabr 1992", "1-sentabr 1991", "18-noyabr 1991", "2-mart 1992"], ans: 0 },
+        { q: "Amir Temur poytaxti?", opts: ["Buxoro", "Xiva", "Samarqand", "Toshkent"], ans: 2 },
+        { q: "Registon nechta madrasadan iborat?", opts: ["2", "3", "4", "5"], ans: 1 }
+      ]
+    };
+
+    function renderBattleSelector() {
+      clearInterval(battleTimer);
+      const box = document.getElementById("battleArena");
+      box.innerHTML = `<div class="windows-grid">` + Object.keys(battleBanks).map(s => `
+        <button class="tilt-card" style="min-height:120px;" onclick="startBattle('${s}')">
+          <div>
+            <div class="win-title" style="margin-top:0;">${s}</div>
+            <p class="win-desc">3 ta tezkor savol • 12s taymer</p>
+          </div>
+          <span class="win-cta">Jangni boshlash →</span>
+        </button>`).join("") + `</div>`;
+    }
+
+    function startBattle(subj) {
+      battleState = { subj, qs: battleBanks[subj], i: 0, me: 0, ai: 0, time: 12, done: false };
+      renderBattleQ();
+    }
+
+    function renderBattleQ() {
+      clearInterval(battleTimer);
+      const q = battleState.qs[battleState.i];
+      battleState.time = 12;
+      battleState.done = false;
+      const box = document.getElementById("battleArena");
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-weight:800; margin-bottom:12px;">
+          <span>${battleState.subj} (${battleState.i + 1}/${battleState.qs.length})</span>
+          <span>Siz: ${battleState.me} | Raqib: ${battleState.ai}</span>
+          <span id="bTime">12s</span>
+        </div>
+        <h3 style="font-size:1.2rem; font-weight:800;">${esc(q.q)}</h3>
+        <div class="opt-grid" id="bOpts">
+          ${q.opts.map((o, idx) => `<button class="opt-btn" onclick="ansBattle(${idx})">${esc(o)}</button>`).join("")}
+        </div>
+      `;
+      battleTimer = setInterval(() => {
+        battleState.time--;
+        const t = document.getElementById("bTime");
+        if (t) t.textContent = battleState.time + "s";
+        if (battleState.time <= 0) { clearInterval(battleTimer); ansBattle(-1); }
+      }, 1000);
+    }
+
+    function ansBattle(idx) {
+      if (battleState.done) return;
+      battleState.done = true;
+      clearInterval(battleTimer);
+      const q = battleState.qs[battleState.i];
+      if (idx === q.ans) battleState.me += 10 + Math.floor(battleState.time / 2);
+      if (Math.random() < 0.65) battleState.ai += 10;
+
+      setTimeout(() => {
+        battleState.i++;
+        if (battleState.i < battleState.qs.length) renderBattleQ();
+        else {
+          db.xp += battleState.me;
+          const win = battleState.me >= battleState.ai;
+          addLog(`Quiz Battle (${battleState.subj}): ${battleState.me} - ${battleState.ai}`);
+          saveDB();
+          document.getElementById("battleArena").innerHTML = `
+            <h3 style="font-size:1.35rem; font-weight:900; margin-bottom:8px;">${win ? "G‘alaba!" : "Yutqazdingiz!"} (${battleState.subj})</h3>
+            <p class="muted" style="margin-bottom:14px;">Siz: <strong>${battleState.me}</strong> — Raqib: <strong>${battleState.ai}</strong></p>
+            <button class="btn btn-primary" onclick="renderBattleSelector()">Yana jang qilish</button>
+          `;
+        }
+      }, 350);
+    }
+
+    // --- ANONIM TAKLIFLAR ---
+    function addSuggestion(e) {
+      e.preventDefault();
+      const cat = document.getElementById("suggCat").value;
+      const text = document.getElementById("suggTxt").value.trim();
+      if (!text) return;
+      db.suggestions.unshift({ id: Date.now(), cat, text, votes: 1, time: "Hozir" });
+      document.getElementById("suggTxt").value = "";
+      addLog("Yangi anonim taklif yuborildi");
+      saveDB();
+      renderSuggestions();
+      toast("Taklifingiz anonim yuborildi!");
+    }
+
+    function voteSuggestion(id) {
+      const s = db.suggestions.find(x => x.id === id);
+      if (s) { s.votes++; saveDB(); renderSuggestions(); }
+    }
+
+    function renderSuggestions() {
+      document.getElementById("suggList").innerHTML = db.suggestions.map(s => `
+        <div class="list-item">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge">${esc(s.cat)}</span>
+            <button class="btn btn-sm" onclick="voteSuggestion(${s.id})">👍 ${s.votes}</button>
+          </div>
+          <p style="margin-top:6px;">${esc(s.text)}</p>
+        </div>`).join("");
+    }
+
+    // --- ADMIN & AUDIT LOG ---
+    function addAnnouncement(e) {
+      e.preventDefault();
+      const title = document.getElementById("annTitle").value.trim();
+      const body = document.getElementById("annBody").value.trim();
+      if (!title || !body) return;
+      db.announcements.unshift({ id: Date.now(), title, body, time: "Hozir" });
+      addNotif("Yangi e’lon: " + title);
+      addLog("E’lon joylandi: " + title);
+      document.getElementById("annTitle").value = "";
+      document.getElementById("annBody").value = "";
+      saveDB();
+      renderAdmin();
+      toast("E’lon joylandi!");
+    }
+
+    function renderAdmin() {
+      document.getElementById("annList").innerHTML = db.announcements.map(a => `
+        <div class="list-item">
+          <strong>${esc(a.title)}</strong> <small class="muted">• ${esc(a.time)}</small>
+          <p class="muted" style="font-size:0.88rem; margin-top:4px;">${esc(a.body)}</p>
+        </div>`).join("");
+      document.getElementById("auditLogList").innerHTML = db.logs.map(l => `
+        <div class="list-item" style="padding:8px 12px; font-size:0.85rem; display:flex; justify-content:space-between; gap:10px;">
+          <span>${esc(l.action)}</span><small class="muted">${esc(l.time)}</small>
+        </div>`).join("");
+    }
+
+    function renderNotifications() {
+      const box = document.getElementById("notifList");
+      if (!db.notifications.length) {
+        box.innerHTML = `<p class="muted">Bildirishnomalar yo‘q.</p>`;
+        return;
+      }
+      box.innerHTML = db.notifications.map(n => `
+        <div class="list-item" style="display:flex; justify-content:space-between; gap:10px;">
+          <span>${esc(n.text)}</span><small class="muted">${esc(n.time)}</small>
+        </div>`).join("");
+    }
+
+    function clearNotifications() {
+      db.notifications = [];
+      saveDB();
+      renderNotifications();
+    }
+
+    // --- SETTINGS ---
+    function saveProfileSettings(e) {
+      e.preventDefault();
+      db.profile = {
+        firstName: document.getElementById("setFirst").value.trim(),
+        lastName: document.getElementById("setLast").value.trim(),
+        grade: Number(document.getElementById("setGrade").value),
+        role: document.getElementById("setRole").value
+      };
+      addLog("Profil va rol yangilandi");
+      saveDB();
+      syncThemeAndHeader();
+      toast("Profil yangilandi!");
+    }
+
+    function setTheme(t) { db.theme = t; saveDB(); syncThemeAndHeader(); }
+    function toggleAnim() { db.anim = !db.anim; saveDB(); syncThemeAndHeader(); }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "smartmaktab-backup.json";
+      a.click();
+      toast("Zaxira nusxa yuklandi!");
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          db = { ...structuredClone(defaultData), ...JSON.parse(r.result) };
+          saveDB();
+          syncThemeAndHeader();
+          navTo("home");
+          toast("Ma’lumotlar tiklandi!");
+        } catch {
+          toast("JSON fayl xato!");
+        }
+      };
+      r.readAsText(file);
+    }
+
+    function resetAll() {
+      localStorage.removeItem(KEY);
+      db = structuredClone(defaultData);
+      syncThemeAndHeader();
+      navTo("onboarding");
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    // --- 3D TILT FOR BIG WINDOWS ---
+    document.addEventListener("mousemove", e => {
+      if (!db.anim) return;
+      document.querySelectorAll(".tilt-card").forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+          const rx = ((y / rect.height) - 0.5) * -8;
+          const ry = ((x / rect.width) - 0.5) * 8;
+          card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+        } else {
+          card.style.transform = "";
+        }
+      });
+    });
+
+    // --- NETLIFY-STYLE GEOMETRIC INTERACTIVE CANVAS ---
+    const canvas = document.getElementById("geoCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, nodes = [], pointer = { x: -999, y: -999 };
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      const count = Math.min(60, Math.floor((W * H) / 22000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        r: Math.random() * 2.2 + 1.4,
+        shape: Math.floor(Math.random() * 3) // 0: circle, 1: square, 2: triangle
+      }));
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("pointermove", e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+    window.addEventListener("pointerleave", () => { pointer.x = -999; pointer.y = -999; });
+
+    function drawGeo() {
+      ctx.clearRect(0, 0, W, H);
+      if (db.anim) {
+        const cs = getComputedStyle(document.documentElement);
+        const lineCol = cs.getPropertyValue("--canvas-line").trim();
+        const nodeCol = cs.getPropertyValue("--canvas-node").trim();
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > W) n.vx *= -1;
+          if (n.y < 0 || n.y > H) n.vy *= -1;
+
+          // Pointer attraction line
+          const dxp = pointer.x - n.x;
+          const dyp = pointer.y - n.y;
+          const dp = Math.hypot(dxp, dyp);
+          if (dp < 170) {
+            ctx.strokeStyle = nodeCol;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+
+          // Node-to-node geometric mesh
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 130) {
+              ctx.strokeStyle = lineCol;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = nodeCol;
+          if (n.shape === 0) {
+            ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+          } else if (n.shape === 1) {
+            ctx.fillRect(n.x - n.r, n.y - n.r, n.r * 2, n.r * 2);
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y - n.r * 1.4);
+            ctx.lineTo(n.x + n.r * 1.3, n.y + n.r);
+            ctx.lineTo(n.x - n.r * 1.3, n.y + n.r);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+      requestAnimationFrame(drawGeo);
+    }
+
+    // Boot
+    fillGrades();
+    resizeCanvas();
+    drawGeo();
+    syncThemeAndHeader();
+    navTo(db.profile ? "home" : "onboarding");
+  </script>
+</body>
+</html>
